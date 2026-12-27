@@ -1,3 +1,1200 @@
-<h1>🎮 Mera Game App</h1>
-<p>Ye mera pehla APK hai!</p>
-<button onclick="alert('Hello Bhai!')">Dabao</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Maker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f6fc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      padding: 14px 16px 104px;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0 14px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0061ff, #1d8cf8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      font-style: italic;
+      box-shadow: 0 6px 16px rgba(0, 97, 255, 0.25);
+    }
+
+    .brand { font-size: 20px; font-weight: 800; }
+    .brand span { color: #0b6ef6; }
+    .sub { font-size: 12px; color: #64748b; }
+
+    h2 { margin: 6px 0 16px; font-size: 22px; font-weight: 800; }
+    h3 { margin: 24px 0 12px; font-size: 16px; font-weight: 800; }
+
+    .big {
+      width: 100%;
+      border: 0;
+      border-radius: 20px;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #0061ff, #1d8cf8);
+      color: #fff;
+      text-align: start;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(11, 110, 246, 0.25);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .big:active { transform: scale(0.985); filter: brightness(0.96); }
+    .big b { font-size: 21px; font-weight: 800; }
+    .big p { margin: 6px 0 0; color: #dbeafe; font-size: 13px; }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .box {
+      flex: 1 1 0;
+      min-width: 130px;
+      background: #fff;
+      border: 0;
+      border-radius: 20px;
+      padding: 20px 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .box:active { transform: scale(0.98); }
+
+    .box .ic {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+    }
+
+    .orange { background: #fff1e5; }
+    .green { background: #e7f8ee; }
+    .blue { background: #e8f1ff; }
+
+    .box small {
+      display: block;
+      color: #64748b;
+      font-weight: 500;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 12px 0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .card .ic {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex: none;
+      overflow: hidden;
+      background: #e8f1ff;
+    }
+
+    .card .ic img { width: 100%; height: 100%; object-fit: cover; }
+
+    .grow { flex: 1; min-width: 140px; }
+    .grow b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    small { color: #64748b; }
+
+    .btn, .btn2, .btn3, .btnGreen {
+      border: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active, .btn2:active, .btn3:active, .btnGreen:active { transform: scale(0.97); }
+    .btn { background: #0b6ef6; color: #fff; }
+    .btn2 { background: #e8f1ff; color: #0b6ef6; }
+    .btn3 { background: #feeceb; color: #dc2626; }
+    .btnGreen { background: #16a34a; color: #fff; }
+
+    input[type=text], select {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-size: 15px;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type=text]:focus, select:focus { border-color: #0b6ef6; }
+
+    label {
+      font-weight: 700;
+      display: block;
+      margin: 16px 0 8px;
+      font-size: 14px;
+    }
+
+    #codeBox {
+      width: 100%;
+      height: 50vh;
+      background: #060b16;
+      color: #7dd3fc;
+      border: 0;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      outline: none;
+      resize: vertical;
+    }
+
+    .symbols {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .symbols button {
+      flex: none;
+      background: #1e293b;
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px 13px;
+      box-shadow: 0 -3px 16px rgba(15, 23, 42, 0.1);
+      z-index: 40;
+    }
+
+    nav button {
+      background: none;
+      border: 0;
+      font-size: 11px;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 12px;
+      min-width: 64px;
+    }
+
+    nav button span:first-child {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+
+    nav button.on {
+      color: #0b6ef6;
+      font-weight: 800;
+      background: #eff6ff;
+    }
+
+    .set {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 11px 0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+    }
+
+    .set small { display: block; }
+
+    .dp {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #e8f1ff;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      overflow: hidden;
+      flex: none;
+    }
+
+    .dpBig {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #e8f1ff;
+      display: grid;
+      place-items: center;
+      font-size: 46px;
+      margin: 12px auto;
+      overflow: hidden;
+    }
+
+    .dp img, .dpBig img { width: 100%; height: 100%; object-fit: cover; }
+
+    .upload {
+      border: 2px dashed #93c5fd;
+      background: #e8f1ff;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      color: #0b6ef6;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    iframe {
+      width: 100%;
+      height: 62vh;
+      border: 0;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .empty {
+      text-align: center;
+      color: #94a3b8;
+      padding: 34px 10px;
+      font-size: 14px;
+    }
+
+    .iconGrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .iconGrid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 22%;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatches button {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    #iconCanvas {
+      width: 150px;
+      height: 150px;
+      display: block;
+      margin: 14px auto;
+      border-radius: 32px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      max-width: 420px;
+      width: calc(100% - 32px);
+      background: #0f172a;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      z-index: 90;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      text-align: center;
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .iconPreviewRow, .selectedFileBox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      background: #fff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .iconPreviewRow img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .selectedFileBox {
+      border: 1.5px solid #22c55e;
+      background: #f0fdf4;
+    }
+
+    .modalBg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modalBg.open { display: flex; }
+    .modalCard {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .stepBox {
+      background: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- OFFLINE INSTALL MODAL -->
+  <div id="installModal" class="modalBg" onclick="handleModalBackdrop(event)">
+    <div class="modalCard">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+        <div id="mIcon" style="width:52px;height:52px;border-radius:14px;background:#e8f1ff;display:grid;place-items:center;font-size:26px;overflow:hidden;">📱</div>
+        <div class="grow">
+          <b id="mTitle" style="font-size:18px;">My App</b>
+          <small style="color:#16a34a;font-weight:700;">✅ Offline App Package Ready</small>
+        </div>
+      </div>
+
+      <div class="stepBox">
+        <b>Apne mobile mein icon ke sath Install karne ke liye:</b><br>
+        1️⃣ Neeche <b>"📲 Open & Install Now"</b> dabayein.<br>
+        2️⃣ Nayi screen khulne par upar <b>3-dots (⋮)</b> par click karein.<br>
+        3️⃣ <b>"Add to Home screen"</b> ya <b>"Install app"</b> par tap karein — aapka app aapke phone mein aa jayega!
+      </div>
+
+      <div class="row">
+        <button class="btnGreen" style="flex:2" type="button" onclick="launchOfflineApp()">📲 Open & Install Now</button>
+        <button class="btn2" style="flex:1" type="button" onclick="downloadOfflinePack()">⬇ Save File</button>
+        <button class="btn3" type="button" onclick="closeInstallModal()">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="top">
+        <div class="logo">F</div>
+        <div>
+          <div class="brand">Fast <span>Maker</span></div>
+          <div class="sub" data-t="tagline"></div>
+        </div>
+      </div>
+      <button class="big" type="button" onclick="openCreateFresh()">
+        <b data-t="create"></b>
+        <p data-t="createSub"></p>
+      </button>
+      <div class="row">
+        <button class="box" type="button" onclick="go('incomplete')">
+          <div class="ic orange">📝</div>
+          <span data-t="incomplete"></span>
+          <small data-t="incompleteSub"></small>
+        </button>
+        <button class="box" type="button" onclick="go('yourfiles')">
+          <div class="ic green">📁</div>
+          <span data-t="yourFiles"></span>
+          <small data-t="yourFilesSub"></small>
+        </button>
+      </div>
+      <h3 data-t="drafts"></h3>
+      <div id="draftList"></div>
+    </section>
+
+    <!-- CREATE PROJECT -->
+    <section id="create" class="page">
+      <h2 data-t="create"></h2>
+      <label data-t="appName"></label>
+      <input type="text" id="appName" placeholder="My App">
+
+      <label data-t="appIcon"></label>
+      <div class="row" style="margin-top:0">
+        <label class="box" style="margin:0">
+          🖼️<br><br><span data-t="chooseIcon"></span>
+          <input type="file" accept="image/*" hidden onchange="loadCustomIcon(event)">
+        </label>
+        <button class="box" type="button" onclick="go('iconMaker')">
+          🎨<br><br><span data-t="draftIcon"></span>
+        </button>
+      </div>
+      <div id="pickedIconBar" class="iconPreviewRow" style="display:none">
+        <img id="pickedIconImg" src="" alt="Selected Icon">
+        <div class="grow"><b id="pickedIconLabel">Custom Icon</b><small>Ready for build</small></div>
+        <button class="btn3" type="button" onclick="clearIcon()">✕</button>
+      </div>
+
+      <div id="filePickerArea">
+        <label data-t="selectHtml"></label>
+        <div class="row" style="margin-top:0">
+          <label class="box" style="margin:0">
+            🌐<br><br><span data-t="browserFile"></span>
+            <input type="file" accept=".html,.htm" hidden onchange="loadFile(event)">
+          </label>
+          <button class="box" type="button" onclick="go('yourfiles')">
+            📁<br><br><span data-t="savedFile"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="selectedFileCard" class="selectedFileBox" style="display:none; margin-top:16px;">
+        <div style="font-size:24px;">✅</div>
+        <div class="grow">
+          <b id="picked" style="color:#15803d;">index.html</b>
+          <small style="color:#16a34a;" data-t="readyToBuild">File ready for build</small>
+        </div>
+        <button class="btn2" type="button" onclick="changeSelectedFile()" data-t="change">Change</button>
+      </div>
+
+      <button class="big" type="button" style="text-align:center;margin-top:18px" onclick="buildApk()">
+        <b>🚀 BUILD APK</b>
+      </button>
+    </section>
+
+    <!-- MY APPS -->
+    <section id="myapps" class="page">
+      <h2 data-t="myApps"></h2>
+      <div id="appList"></div>
+    </section>
+
+    <!-- CODE EDITOR -->
+    <section id="editor" class="page">
+      <h2 data-t="editor"></h2>
+      <input type="text" id="fileName" placeholder="index.html" style="margin-bottom:12px">
+      <textarea id="codeBox" placeholder="Write your code here..."></textarea>
+      <div class="symbols" id="symbols"></div>
+      <div class="row">
+        <button class="btn2" type="button" style="flex:1" onclick="copyCode()" data-t="copy"></button>
+        <button class="btn2" type="button" style="flex:1" onclick="saveFile(true)" data-t="saveInc"></button>
+        <button class="btn2" type="button" style="flex:1" onclick="saveFile(false)" data-t="save"></button>
+        <button class="btn" type="button" style="flex:1" onclick="runCode()" data-t="run"></button>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section id="preview" class="page">
+      <h2 data-t="preview"></h2>
+      <iframe id="frame" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+      <div class="row">
+        <button class="btn2" type="button" style="flex:1" onclick="saveFile(false)" data-t="saveFile"></button>
+        <button class="btn" type="button" style="flex:1" onclick="directBuildFromPreview()">🚀 BUILD APK</button>
+      </div>
+    </section>
+
+    <!-- INCOMPLETE FILES -->
+    <section id="incomplete" class="page">
+      <h2 data-t="incomplete"></h2>
+      <div id="incList"></div>
+    </section>
+
+    <!-- YOUR FILES -->
+    <section id="yourfiles" class="page">
+      <h2 data-t="yourFiles"></h2>
+      <div id="yourList"></div>
+    </section>
+
+    <!-- ICON MAKER -->
+    <section id="iconMaker" class="page">
+      <h2>🎨 <span data-t="draftIcon"></span></h2>
+      <canvas id="iconCanvas" width="512" height="512"></canvas>
+      <label data-t="iconLetter"></label>
+      <input type="text" id="iconText" value="F" maxlength="2" oninput="drawIcon()">
+      <label data-t="iconEmoji"></label>
+      <input type="text" id="iconEmoji" value="⚡" maxlength="2" oninput="drawIcon()">
+      <label data-t="iconColor"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="big" type="button" style="text-align:center;margin-top:22px" onclick="saveIcon()">
+        <b data-t="saveIcon"></b>
+      </button>
+      <h3 data-t="savedIcons"></h3>
+      <div class="iconGrid" id="iconGrid"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="page">
+      <h2 data-t="settings"></h2>
+      <div class="set" onclick="go('profile')">
+        <div class="dp" id="dpSmall">👤</div>
+        <div class="grow">
+          <b id="userNameShow">Fast Maker User</b>
+          <small data-t="accountSub"></small>
+        </div>
+        ›
+      </div>
+      <label data-t="language"></label>
+      <select id="langSel" onchange="setLang(this.value)">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+        <option value="mr">मराठी</option>
+      </select>
+      <div class="set" onclick="go('iconMaker')">
+        🎨
+        <div class="grow">
+          <b data-t="draftIcon"></b>
+          <small data-t="draftIconSub"></small>
+        </div>
+        ›
+      </div>
+      <div class="set">
+        🧹
+        <div class="grow">
+          <b data-t="clearStorage"></b>
+          <small data-t="clearSub"></small>
+        </div>
+        <button class="btn2" type="button" onclick="clearStorageSafe()" data-t="clear"></button>
+      </div>
+      <div class="set">
+        ℹ️
+        <div class="grow">
+          <b>Fast Maker</b>
+          <small>Version 1.2.0 Offline</small>
+        </div>
+        ›
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page">
+      <h2 data-t="account"></h2>
+      <div class="dpBig" id="dpBig">👤</div>
+      <label class="upload">
+        📷 <span data-t="changeDp"></span>
+        <input type="file" accept="image/*" hidden onchange="loadDp(event)">
+      </label>
+      <label data-t="yourName"></label>
+      <input type="text" id="profileName" placeholder="Fast Maker User">
+      <label>Email</label>
+      <input type="text" id="profileEmail" placeholder="you@example.com">
+      <button class="big" type="button" style="text-align:center;margin-top:22px" onclick="saveProfile()">
+        <b data-t="save"></b>
+      </button>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav>
+    <button class="on" id="nav-home" type="button" onclick="go('home',this)"><span>🏠</span><span data-t="home"></span></button>
+    <button id="nav-myapps" type="button" onclick="go('myapps',this)"><span>📱</span><span data-t="myApps"></span></button>
+    <button id="nav-editor" type="button" onclick="go('editor',this)"><span>💻</span><span data-t="editor"></span></button>
+    <button id="nav-settings" type="button" onclick="go('settings',this)"><span>⚙️</span><span data-t="settings"></span></button>
+  </nav>
+
+  <script>
+    /**
+     * Localization dictionary for supported languages.
+     */
+    var T = {
+      en: { tagline:"Build apps in minutes", create:"+ Create Project", createSub:"Turn your HTML file into an Android app", incomplete:"Incomplete Files", incompleteSub:"Continue where you left", yourFiles:"Your Files", yourFilesSub:"Saved and complete files", drafts:"Draft Files", appName:"App Name", appIcon:"App Icon", chooseIcon:"Choose Icon", draftIcon:"Draft App Icon", draftIconSub:"Make and save your app icons", selectHtml:"Select HTML File", browserFile:"Browser File", savedFile:"Saved File", readyToBuild:"File ready for build", change:"Change", myApps:"My Apps", editor:"Code Editor", copy:"📋 Copy", copied:"Code copied!", saveInc:"Save Incomplete", save:"💾 Save", run:"▶ Run", preview:"Preview", saveFile:"Save File", settings:"Settings", home:"Home", accountSub:"Tap to see account details", language:"🌐 Language", clearStorage:"Clear Storage", clearSub:"Remove cache and drafts", clear:"Clear", account:"Account Details", changeDp:"Change DP", yourName:"Your Name", iconLetter:"Letter on Icon", iconEmoji:"Emoji on Icon", iconColor:"Icon Color", saveIcon:"Save Icon", savedIcons:"Saved Icons", completeIt:"Complete It", open:"Open", buildBtn:"🚀 Build", installBtn:"📲 Install", downloadBtn:"⬇ File", shareBtn:"📤 Share", del:"Delete", noInc:"No incomplete files", noFiles:"No saved files yet", noApps:"No apps yet", savedInc:"Saved in Incomplete Files", savedYour:"Saved in Your Files", writeName:"Write app name first", writeCode:"Write some code first", pickFileMsg:"Please select an HTML file first", ready:"is ready in My Apps", iconSaved:"Icon saved", profileSaved:"Account saved", selected:"Selected", writeHere:"Write your code here...", cleared:"Storage cleared" },
+      hi: { tagline:"मिनटों में ऐप बनाओ", create:"+ प्रोजेक्ट बनाओ", createSub:"अपनी HTML फ़ाइल को Android ऐप बनाओ", incomplete:"अधूरी फ़ाइलें", incompleteSub:"जहाँ छोड़ा था वहीं से शुरू करो", yourFiles:"आपकी फ़ाइलें", yourFilesSub:"सेव और पूरी फ़ाइलें", drafts:"ड्राफ्ट फ़ाइलें", appName:"ऐप का नाम", appIcon:"ऐप आइकन", chooseIcon:"आइकन चुनो", draftIcon:"ड्राफ्ट ऐप आइकन", draftIconSub:"अपने ऐप आइकन बनाओ और सेव करो", selectHtml:"HTML फ़ाइल चुनो", browserFile:"ब्राउज़र फ़ाइल", savedFile:"सेव फ़ाइल", readyToBuild:"फ़ाइल बिल्ड के लिए तैयार है", change:"बदलो", myApps:"मेरे ऐप", editor:"कोड एडिटर", copy:"📋 कॉपी", copied:"कोड कॉपी हो गया!", saveInc:"अधूरा सेव करो", save:"💾 सेव करो", run:"▶ चलाओ", preview:"झलक", saveFile:"फ़ाइल सेव करो", settings:"सेटिंग", home:"होम", accountSub:"अकाउंट देखने के लिए दबाओ", language:"🌐 भाषा", clearStorage:"स्टोरेज साफ़ करो", clearSub:"कैश और ड्राफ्ट हटाओ", clear:"साफ़ करो", account:"अकाउंट जानकारी", changeDp:"DP बदलो", yourName:"आपका नाम", iconLetter:"आइकन पर अक्षर", iconEmoji:"आइकन पर इमोजी", iconColor:"आइकन का रंग", saveIcon:"आइकन सेव करो", savedIcons:"सेव किए आइकन", completeIt:"पूरा करो", open:"खोलो", buildBtn:"🚀 बिल्ड", installBtn:"📲 इंस्टॉल", downloadBtn:"⬇ फ़ाइल", shareBtn:"📤 शेयर", del:"हटाओ", noInc:"कोई अधूरी फ़ाइल नहीं", noFiles:"अभी कोई सेव फ़ाइल नहीं", noApps:"अभी कोई ऐप नहीं", savedInc:"अधूरी फ़ाइलों में सेव हुआ", savedYour:"आपकी फ़ाइलों में सेव हुआ", writeName:"पहले ऐप का नाम लिखो", writeCode:"पहले कुछ कोड लिखो", pickFileMsg:"पहले HTML फ़ाइल चुनो", ready:"मेरे ऐप में तैयार है", iconSaved:"आइकन सेव हुआ", profileSaved:"अकाउंट सेव हुआ", selected:"चुना गया", writeHere:"यहाँ अपना कोड लिखो...", cleared:"स्टोरेज साफ़ हो गया" },
+      ur: { tagline:"منٹوں میں ایپ بنائیں", create:"+ پروجیکٹ بنائیں", createSub:"اپنی HTML فائل کو Android ایپ بنائیں", incomplete:"نامکمل فائلیں", incompleteSub:"جہاں چھوڑا تھا وہیں سے شروع کریں", yourFiles:"آپ کی فائلیں", yourFilesSub:"محفوظ اور مکمل فائلیں", drafts:"ڈرافٹ فائلیں", appName:"ایپ کا نام", appIcon:"ایپ آئیکن", chooseIcon:"آئیکن چنیں", draftIcon:"ڈرافٹ ایپ آئیکن", draftIconSub:"اپنے ایپ آئیکن بنائیں اور محفوظ کریں", selectHtml:"HTML فائل چنیں", browserFile:"براؤزر فائل", savedFile:"محفوظ فائل", readyToBuild:"فائل بلڈ کے لیے تیار ہے", change:"بدلیں", myApps:"میری ایپس", editor:"کوڈ ایڈیٹر", copy:"📋 کاپی", copied:"کوڈ کاپی ہو گیا!", saveInc:"نامکمل محفوظ کریں", save:"💾 محفوظ کریں", run:"▶ چلائیں", preview:"جھلک", saveFile:"فائل محفوظ کریں", settings:"ترتیبات", home:"ہوم", accountSub:"اکاؤنٹ دیکھنے کے لیے دبائیں", language:"🌐 زبان", clearStorage:"اسٹوریج صاف کریں", clearSub:"کیش اور ڈرافٹ ہٹائیں", clear:"صاف کریں", account:"اکاؤنٹ کی تفصیل", changeDp:"DP بدلیں", yourName:"آپ کا نام", iconLetter:"آئیکن پر حرف", iconEmoji:"آئیکن پر ایموجی", iconColor:"آئیکن کا رنگ", saveIcon:"آئیکن محفوظ کریں", savedIcons:"محفوظ آئیکن", completeIt:"مکمل کریں", open:"کھولیں", buildBtn:"🚀 بلڈ", installBtn:"📲 انسٹال", downloadBtn:"⬇ فائل", shareBtn:"📤 شیئر", del:"حذف کریں", noInc:"کوئی نامکمل فائل نہیں", noFiles:"ابھی کوئی محفوظ فائل نہیں", noApps:"ابھی کوئی ایپ نہیں", savedInc:"نامکمل فائلوں میں محفوظ ہوا", savedYour:"آپ کی فائلوں میں محفوظ ہوا", writeName:"پہلے ایپ کا نام لکھیں", writeCode:"پہلے کچھ کوڈ لکھیں", pickFileMsg:"پہلے HTML فائل منتخب کریں", ready:"میری ایپس میں تیار ہے", iconSaved:"آئیکن محفوظ ہوا", profileSaved:"اکاؤنٹ محفوظ ہوا", selected:"منتخب", writeHere:"یہاں اپنا کوڈ لکھیں...", cleared:"اسٹوریج صاف ہو گیا" },
+      mr: { tagline:"मिनिटांत अॅप बनवा", create:"+ प्रोजेक्ट बनवा", createSub:"तुमची HTML फाइल Android अॅप बनवा", incomplete:"अपूर्ण फाइल्स", incompleteSub:"जिथे सोडले तिथून सुरू करा", yourFiles:"तुमच्या फाइल्स", yourFilesSub:"सेव्ह आणि पूर्ण फाइल्स", drafts:"ड्राफ्ट फाइल्स", appName:"अॅपचे नाव", appIcon:"अॅप आयकॉन", chooseIcon:"आयकॉन निवडा", draftIcon:"ड्राफ्ट अॅप आयकॉन", draftIconSub:"तुमचे अॅप आयकॉन बनवा आणि सेव्ह करा", selectHtml:"HTML फाइल निवडा", browserFile:"ब्राउझर फाइल", savedFile:"सेव्ह फाइल", readyToBuild:"फाइल बिल्डसाठी तयार आहे", change:"बदला", myApps:"माझे अॅप्स", editor:"कोड एडिटर", copy:"📋 कॉपी", copied:"कोड कॉपी झाला!", saveInc:"अपूर्ण सेव्ह करा", save:"💾 सेव्ह करा", run:"▶ चालवा", preview:"प्रिव्ह्यू", saveFile:"फाइल सेव्ह करा", settings:"सेटिंग्ज", home:"होम", accountSub:"अकाउंट पाहण्यासाठी दाबा", language:"🌐 भाषा", clearStorage:"स्टोरेज साफ करा", clearSub:"कॅश आणि ड्राफ्ट काढा", clear:"साफ करा", account:"अकाउंट माहिती", changeDp:"DP बदला", yourName:"तुमचे नाव", iconLetter:"आयकॉनवर अक्षर", iconEmoji:"आयकॉनवर इमोजी", iconColor:"आयकॉनचा रंग", saveIcon:"आयकॉन सेव्ह करा", savedIcons:"सेव्ह केलेले आयकॉन", completeIt:"पूर्ण करा", open:"उघडा", buildBtn:"🚀 बिल्ड", installBtn:"📲 इन्स्टॉल", downloadBtn:"⬇ फाइल", shareBtn:"📤 शेअर", del:"हटवा", noInc:"अपूर्ण फाइल नाही", noFiles:"अजून सेव्ह फाइल नाही", noApps:"अजून अॅप्स नाहीत", savedInc:"अपूर्ण फाइल्समध्ये सेव्ह झाले", savedYour:"तुमच्या फाइल्समध्ये सेव्ह झाले", writeName:"आधी अॅपचे नाव लिहा", writeCode:"आधी काही कोड लिहा", pickFileMsg:"आधी HTML फाइल निवडा", ready:"माझे अॅप्समध्ये तयार आहे", iconSaved:"आयकॉन सेव्ह झाला", profileSaved:"अकाउंट सेव्ह झाले", selected:"निवडले", writeHere:"येथे तुमचा कोड लिहा...", cleared:"स्टोरेज साफ झाले" }
+    };
+
+    var lang = localStorage.getItem('fm_lang') || 'en';
+    var chosenFile = null;
+    var chosenIcon = '';
+    var curColor = '#0b6ef6';
+    var activeInstallApp = null;
+    var toastTimer = null;
+
+    /**
+     * Safely reads a JSON array from localStorage.
+     */
+    function getData(k) {
+      try {
+        var raw = localStorage.getItem(k);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        console.error('Storage read error for', k, err);
+        return [];
+      }
+    }
+
+    /**
+     * Safely writes JSON data to localStorage.
+     */
+    function setData(k, v) {
+      try {
+        localStorage.setItem(k, JSON.stringify(v));
+      } catch (err) {
+        console.error('Storage write error for', k, err);
+        toast('Storage limit reached');
+      }
+    }
+
+    /**
+     * Displays a non-blocking toast notification.
+     */
+    function toast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2600);
+    }
+
+    /**
+     * Escapes HTML strings for safe insertion into templates.
+     */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(m) {
+        return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[m];
+      });
+    }
+
+    /**
+     * Updates active UI language and re-renders dynamic lists.
+     */
+    function setLang(l) {
+      lang = T[l] ? l : 'en';
+      localStorage.setItem('fm_lang', lang);
+      document.getElementById('langSel').value = lang;
+      document.querySelectorAll('[data-t]').forEach(function(el) {
+        var k = el.getAttribute('data-t');
+        if (T[lang] && T[lang][k]) el.textContent = T[lang][k];
+      });
+      document.getElementById('codeBox').placeholder = T[lang].writeHere;
+      renderAll();
+    }
+
+    /**
+     * Switches active page and updates bottom navigation state.
+     */
+    function go(id, btn) {
+      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('on'); });
+      if (btn) btn.classList.add('on');
+      else {
+        var nb = document.getElementById('nav-' + id);
+        if (nb) nb.classList.add('on');
+      }
+      renderAll();
+    }
+
+    // Editor quick-insert symbols
+    var symList = ['<', '>', '/', '=', '"', '{', '}', '(', ')', ';', 'div', 'style', 'script'];
+    document.getElementById('symbols').innerHTML = symList.map(function(s) {
+      return '<button type="button" onclick="addSym(\'' + s + '\')">' + s + '</button>';
+    }).join('');
+
+    function addSym(s) {
+      var b = document.getElementById('codeBox');
+      var st = b.selectionStart || 0, en = b.selectionEnd || 0;
+      b.value = b.value.slice(0, st) + s + b.value.slice(en);
+      b.focus();
+      b.selectionStart = b.selectionEnd = st + s.length;
+    }
+
+    function copyCode() {
+      var b = document.getElementById('codeBox');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(b.value).then(function() {
+          toast(T[lang].copied);
+        }).catch(function() {
+          b.select();
+          document.execCommand('copy');
+          toast(T[lang].copied);
+        });
+      } else {
+        b.select();
+        document.execCommand('copy');
+        toast(T[lang].copied);
+      }
+    }
+
+    function saveFile(isInc) {
+      var name = document.getElementById('fileName').value.trim() || 'index.html';
+      var code = document.getElementById('codeBox').value;
+      if (!code.trim()) return toast(T[lang].writeCode);
+      var key = isInc ? 'fm_inc' : 'fm_files';
+      var arr = getData(key);
+      var idx = arr.findIndex(function(x) { return x.name === name; });
+      var obj = { name: name, code: code, date: new Date().toLocaleDateString() };
+      if (idx > -1) arr[idx] = obj;
+      else arr.unshift(obj);
+      setData(key, arr);
+      toast(isInc ? T[lang].savedInc : T[lang].savedYour);
+      renderAll();
+    }
+
+    function runCode() {
+      var code = document.getElementById('codeBox').value;
+      if (!code.trim()) return toast(T[lang].writeCode);
+      document.getElementById('frame').srcdoc = code;
+      go('preview');
+    }
+
+    function applySelectedFile(name, code) {
+      chosenFile = { name: name, code: code };
+      document.getElementById('filePickerArea').style.display = 'none';
+      document.getElementById('selectedFileCard').style.display = 'flex';
+      document.getElementById('picked').textContent = name;
+      if (!document.getElementById('appName').value.trim()) {
+        document.getElementById('appName').value = name.replace(/\.html?$/i, '');
+      }
+    }
+
+    function changeSelectedFile() {
+      chosenFile = null;
+      document.getElementById('filePickerArea').style.display = 'block';
+      document.getElementById('selectedFileCard').style.display = 'none';
+    }
+
+    function openCreateFresh() {
+      changeSelectedFile();
+      document.getElementById('appName').value = '';
+      go('create');
+    }
+
+    function directBuildFromPreview() {
+      var name = document.getElementById('fileName').value.trim() || 'index.html';
+      var code = document.getElementById('codeBox').value;
+      if (!code.trim()) return toast(T[lang].writeCode);
+      saveFile(false);
+      applySelectedFile(name, code);
+      go('create');
+    }
+
+    function selectSavedForBuild(i) {
+      var arr = getData('fm_files');
+      if (!arr[i]) return;
+      applySelectedFile(arr[i].name, arr[i].code);
+      go('create');
+    }
+
+    function loadFile(e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(ev) { applySelectedFile(f.name, String(ev.target.result || '')); };
+      r.readAsText(f);
+      e.target.value = '';
+    }
+
+    function loadCustomIcon(e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(ev) {
+        chosenIcon = String(ev.target.result || '');
+        document.getElementById('pickedIconImg').src = chosenIcon;
+        document.getElementById('pickedIconLabel').textContent = f.name;
+        document.getElementById('pickedIconBar').style.display = 'flex';
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    }
+
+    function clearIcon() {
+      chosenIcon = '';
+      document.getElementById('pickedIconBar').style.display = 'none';
+    }
+
+    function buildApk() {
+      var name = document.getElementById('appName').value.trim();
+      if (!name) return toast(T[lang].writeName);
+      if (!chosenFile || !chosenFile.code) return toast(T[lang].pickFileMsg);
+
+      var apps = getData('fm_apps');
+      apps.unshift({
+        name: name,
+        fileName: chosenFile.name,
+        code: chosenFile.code,
+        icon: chosenIcon,
+        date: new Date().toLocaleDateString()
+      });
+      setData('fm_apps', apps);
+      toast(name + ' ' + T[lang].ready);
+      go('myapps');
+      installApp(0);
+    }
+
+    /**
+     * Generates a standalone HTML package with an inline PWA manifest & icon.
+     */
+    function buildStandaloneHtml(app) {
+      var iconUrl = app.icon || document.getElementById('iconCanvas').toDataURL('image/png');
+      var manifest = {
+        name: app.name,
+        short_name: app.name.slice(0, 12),
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#ffffff',
+        theme_color: '#0b6ef6',
+        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+      };
+      var manifestHref = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      var headInjection = '<meta name="viewport" content="width=device-width,initial-scale=1.0">' +
+        '<meta name="theme-color" content="#0b6ef6">' +
+        '<meta name="apple-mobile-web-app-capable" content="yes">' +
+        '<link rel="icon" href="' + iconUrl + '">' +
+        '<link rel="apple-touch-icon" href="' + iconUrl + '">' +
+        '<link rel="manifest" href="' + manifestHref + '">';
+
+      var src = String(app.code || '');
+      if (/<head[^>]*>/i.test(src)) {
+        return src.replace(/<head[^>]*>/i, function(m) { return m + headInjection; });
+      }
+      return '<!DOCTYPE html><html><head><title>' + escapeHtml(app.name) + '</title>' + headInjection + '</head><body>' + src + '</body></html>';
+    }
+
+    function installApp(index) {
+      var apps = getData('fm_apps');
+      var app = apps[index];
+      if (!app) return;
+      activeInstallApp = app;
+      document.getElementById('mTitle').textContent = app.name;
+      var mIcon = document.getElementById('mIcon');
+      if (app.icon) {
+        mIcon.innerHTML = '<img src="' + app.icon + '" style="width:100%;height:100%;object-fit:cover;">';
+      } else {
+        mIcon.textContent = '📱';
+      }
+      document.getElementById('installModal').classList.add('open');
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.remove('open');
+      activeInstallApp = null;
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target && e.target.id === 'installModal') closeInstallModal();
+    }
+
+    function launchOfflineApp() {
+      if (!activeInstallApp) return;
+      var html = buildStandaloneHtml(activeInstallApp);
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var win = window.open(url, '_blank', 'noopener');
+      if (!win) {
+        document.getElementById('frame').srcdoc = html;
+        go('preview');
+      }
+      setTimeout(function() { URL.revokeObjectURL(url); }, 15000);
+    }
+
+    function downloadOfflinePack() {
+      if (!activeInstallApp) return;
+      var html = buildStandaloneHtml(activeInstallApp);
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var safeName = (activeInstallApp.name || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.html';
+      a.href = url;
+      a.download = safeName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+      toast('Saved ' + safeName);
+    }
+
+    function openAppInPreview(index) {
+      var apps = getData('fm_apps');
+      var app = apps[index];
+      if (!app) return;
+      document.getElementById('fileName').value = app.fileName || 'index.html';
+      document.getElementById('codeBox').value = app.code || '';
+      document.getElementById('frame').srcdoc = app.code || '';
+      go('preview');
+    }
+
+    function deleteItem(key, index) {
+      var arr = getData(key);
+      arr.splice(index, 1);
+      setData(key, arr);
+      renderAll();
+    }
+
+    function openSavedFile(key, index, toBuild) {
+      var arr = getData(key);
+      var f = arr[index];
+      if (!f) return;
+      if (toBuild) {
+        applySelectedFile(f.name, f.code);
+        go('create');
+      } else {
+        document.getElementById('fileName').value = f.name;
+        document.getElementById('codeBox').value = f.code;
+        go('editor');
+      }
+    }
+
+    function shareApp(index) {
+      var apps = getData('fm_apps');
+      var app = apps[index];
+      if (!app) return;
+      if (navigator.share) {
+        navigator.share({ title: app.name, text: 'Built with Fast Maker: ' + app.name }).catch(function() {});
+      } else {
+        downloadOfflinePackFromApp(app);
+      }
+    }
+
+    function downloadOfflinePackFromApp(app) {
+      var prev = activeInstallApp;
+      activeInstallApp = app;
+      downloadOfflinePack();
+      activeInstallApp = prev;
+    }
+
+    // Icon Maker
+    var colors = ['#0b6ef6', '#16a34a', '#ea580c', '#9333ea', '#e11d48', '#0f172a', '#0891b2', '#ca8a04'];
+    document.getElementById('swatches').innerHTML = colors.map(function(c) {
+      return '<button type="button" style="background:' + c + '" onclick="pickColor(\'' + c + '\')"></button>';
+    }).join('');
+
+    function pickColor(c) {
+      curColor = c;
+      drawIcon();
+    }
+
+    function drawIcon() {
+      var canvas = document.getElementById('iconCanvas');
+      var ctx = canvas.getContext('2d');
+      var text = document.getElementById('iconText').value.trim();
+      var emoji = document.getElementById('iconEmoji').value.trim();
+
+      ctx.clearRect(0, 0, 512, 512);
+      var grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, curColor);
+      grad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.beginPath();
+      ctx.arc(410, 102, 130, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (emoji) {
+        ctx.font = '180px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+        ctx.fillText(emoji, 256, text ? 210 : 265);
+      }
+      if (text) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 ' + (emoji ? '105px' : '210px') + ' Inter,Arial,sans-serif';
+        ctx.fillText(text, 256, emoji ? 375 : 268);
+      }
+    }
+
+    function saveIcon() {
+      drawIcon();
+      var dataUrl = document.getElementById('iconCanvas').toDataURL('image/png');
+      var icons = getData('fm_icons');
+      icons.unshift(dataUrl);
+      setData('fm_icons', icons);
+      chosenIcon = dataUrl;
+      document.getElementById('pickedIconImg').src = chosenIcon;
+      document.getElementById('pickedIconLabel').textContent = 'Drafted Icon';
+      document.getElementById('pickedIconBar').style.display = 'flex';
+      toast(T[lang].iconSaved);
+      renderAll();
+    }
+
+    function useSavedIcon(index) {
+      var icons = getData('fm_icons');
+      if (!icons[index]) return;
+      chosenIcon = icons[index];
+      document.getElementById('pickedIconImg').src = chosenIcon;
+      document.getElementById('pickedIconLabel').textContent = 'Saved Icon #' + (index + 1);
+      document.getElementById('pickedIconBar').style.display = 'flex';
+      go('create');
+    }
+
+    // Profile & Settings
+    function loadDp(e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(ev) {
+        localStorage.setItem('fm_dp', String(ev.target.result || ''));
+        renderProfile();
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    }
+
+    function saveProfile() {
+      var name = document.getElementById('profileName').value.trim() || 'Fast Maker User';
+      var email = document.getElementById('profileEmail').value.trim();
+      localStorage.setItem('fm_name', name);
+      localStorage.setItem('fm_email', email);
+      renderProfile();
+      toast(T[lang].profileSaved);
+      go('settings');
+    }
+
+    function renderProfile() {
+      var name = localStorage.getItem('fm_name') || 'Fast Maker User';
+      var email = localStorage.getItem('fm_email') || '';
+      var dp = localStorage.getItem('fm_dp') || '';
+      document.getElementById('userNameShow').textContent = name;
+      document.getElementById('profileName').value = name;
+      document.getElementById('profileEmail').value = email;
+      var html = dp ? '<img src="' + dp + '" alt="DP">' : '👤';
+      document.getElementById('dpSmall').innerHTML = html;
+      document.getElementById('dpBig').innerHTML = html;
+    }
+
+    function clearStorageSafe() {
+      ['fm_inc', 'fm_files', 'fm_apps', 'fm_icons'].forEach(function(k) { localStorage.removeItem(k); });
+      changeSelectedFile();
+      clearIcon();
+      renderAll();
+      toast(T[lang].cleared);
+    }
+
+    /**
+     * Renders all lists and grids from localStorage.
+     */
+    function renderAll() {
+      var t = T[lang] || T.en;
+      var inc = getData('fm_inc');
+      var files = getData('fm_files');
+      var apps = getData('fm_apps');
+      var icons = getData('fm_icons');
+
+      document.getElementById('draftList').innerHTML = inc.length ? inc.slice(0, 3).map(function(f, i) {
+        return '<div class="card"><div class="ic">📝</div><div class="grow"><b>' + escapeHtml(f.name) + '</b><small>' + escapeHtml(f.date || '') + '</small></div><button class="btn2" type="button" onclick="openSavedFile(\'fm_inc\',' + i + ',false)">' + t.completeIt + '</button></div>';
+      }).join('') : '<div class="empty">' + t.noInc + '</div>';
+
+      document.getElementById('incList').innerHTML = inc.length ? inc.map(function(f, i) {
+        return '<div class="card"><div class="ic">📝</div><div class="grow"><b>' + escapeHtml(f.name) + '</b><small>' + escapeHtml(f.date || '') + '</small></div><button class="btn2" type="button" onclick="openSavedFile(\'fm_inc\',' + i + ',false)">' + t.open + '</button><button class="btn3" type="button" onclick="deleteItem(\'fm_inc\',' + i + ')">' + t.del + '</button></div>';
+      }).join('') : '<div class="empty">' + t.noInc + '</div>';
+
+      document.getElementById('yourList').innerHTML = files.length ? files.map(function(f, i) {
+        return '<div class="card"><div class="ic">📄</div><div class="grow"><b>' + escapeHtml(f.name) + '</b><small>' + escapeHtml(f.date || '') + '</small></div><button class="btn2" type="button" onclick="openSavedFile(\'fm_files\',' + i + ',false)">' + t.open + '</button><button class="btn" type="button" onclick="selectSavedForBuild(' + i + ')">' + t.buildBtn + '</button><button class="btn3" type="button" onclick="deleteItem(\'fm_files\',' + i + ')">' + t.del + '</button></div>';
+      }).join('') : '<div class="empty">' + t.noFiles + '</div>';
+
+      document.getElementById('appList').innerHTML = apps.length ? apps.map(function(a, i) {
+        var ic = a.icon ? '<img src="' + a.icon + '" alt="Icon">' : '📱';
+        return '<div class="card"><div class="ic">' + ic + '</div><div class="grow"><b>' + escapeHtml(a.name) + '</b><small>' + escapeHtml(a.fileName || 'index.html') + ' · ' + escapeHtml(a.date || '') + '</small></div><div class="row" style="width:100%;margin-top:6px"><button class="btn2" style="flex:1" type="button" onclick="openAppInPreview(' + i + ')">' + t.open + '</button><button class="btnGreen" style="flex:1" type="button" onclick="installApp(' + i + ')">' + t.installBtn + '</button><button class="btn2" type="button" onclick="shareApp(' + i + ')">' + t.shareBtn + '</button><button class="btn3" type="button" onclick="deleteItem(\'fm_apps\',' + i + ')">' + t.del + '</button></div></div>';
+      }).join('') : '<div class="empty">' + t.noApps + '</div>';
+
+      document.getElementById('iconGrid').innerHTML = icons.map(function(src, i) {
+        return '<img src="' + src + '" alt="Saved Icon" onclick="useSavedIcon(' + i + ')">';
+      }).join('');
+
+      renderProfile();
+    }
+
+    // Boot
+    drawIcon();
+    setLang(lang);
+  </script>
+</body>
+</html>
